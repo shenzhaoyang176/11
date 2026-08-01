@@ -1,0 +1,405 @@
+* { box-sizing: border-box; }
+
+    html,
+    body {
+      min-height: 100%;
+      margin: 0;
+    }
+
+    body {
+      display: grid;
+      place-items: start center;
+      overflow-x: hidden;
+      background: #e9e9ed;
+    }
+
+    .frame-shell {
+      position: relative;
+      width: 375px;
+      height: 812px;
+      overflow: hidden;
+      background: #f5f5f7;
+      transform-origin: top center;
+    }
+
+    .frame {
+      display: block;
+      width: 375px;
+      height: 812px;
+    }
+
+    .carousel-zone {
+      position: absolute;
+      inset: 105px 0 auto;
+      height: 229px;
+      overflow: hidden;
+      background: #f5f5f7;
+      pointer-events: none;
+    }
+
+    .marquee {
+      position: absolute;
+      left: 0;
+      width: 100%;
+      height: 102px;
+      overflow: hidden;
+    }
+
+    .marquee--top { top: 0; }
+    .marquee--bottom { top: 127px; }
+
+    .marquee__track {
+      display: flex;
+      width: max-content;
+      will-change: transform;
+      animation: slide-left 12s linear infinite;
+    }
+
+    .marquee--bottom .marquee__track {
+      animation-name: slide-right;
+    }
+
+    .marquee__strip {
+      flex: 0 0 375px;
+      width: 375px;
+      height: 102px;
+      background-image: url("assets/svg/frame-14.svg");
+      background-repeat: no-repeat;
+      background-size: 375px 812px;
+    }
+
+    .marquee--top .marquee__strip {
+      background-position: 0 -105px;
+    }
+
+    .marquee--bottom .marquee__strip {
+      background-position: 0 -232px;
+    }
+
+    .choice-zone {
+      position: absolute;
+      z-index: 3;
+      left: 0;
+      top: 570px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      align-items: center;
+      width: 375px;
+      height: 137px;
+      padding: 0 17px;
+      background: #fff;
+    }
+
+    .reselect-choice-zone {
+      z-index: 2;
+      top: 535px;
+    }
+
+    .choice-card {
+      position: relative;
+      display: grid;
+      place-items: center;
+      justify-self: center;
+      width: 96px;
+      height: 102px;
+      margin: 0;
+      padding: 12px 8px 10px;
+      cursor: pointer;
+      border: 2px solid #e8e8e8;
+      border-radius: 16px;
+      outline: none;
+      color: #050505;
+      background: #fff;
+      font-family: inherit;
+      -webkit-tap-highlight-color: transparent;
+      transition: width 180ms ease, height 180ms ease, border-color 180ms ease,
+        border-radius 180ms ease, background-color 180ms ease, transform 180ms ease;
+    }
+
+    .choice-card:focus-visible {
+      outline: 3px solid #08090c;
+      outline-offset: 3px;
+    }
+
+    .choice-card.is-selected {
+      width: 113px;
+      height: 123px;
+      padding-top: 16px;
+      border: 4px solid #ffc20a;
+      border-radius: 24px;
+      background: linear-gradient(180deg, #ffe119 0%, #ffda07 60%, #ffd00a 100%);
+      transform: translateY(-1px);
+    }
+
+    .choice-card__icon {
+      position: relative;
+      width: 48px;
+      height: 27px;
+    }
+
+    .choice-card__icon::before,
+    .choice-card__icon::after {
+      position: absolute;
+      top: 2px;
+      width: 19px;
+      height: 15px;
+      content: '';
+      border-radius: 3px 3px 10px 10px;
+      background: #050505;
+      transform: rotate(4deg);
+    }
+
+    .choice-card__icon::before { left: 3px; }
+    .choice-card__icon::after {
+      right: 3px;
+      transform: rotate(-4deg);
+    }
+
+    .choice-card__label {
+      display: block;
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.35;
+      text-align: center;
+    }
+
+    .choice-card__label span { display: block; }
+
+    .choice-card.is-selected .choice-card__label {
+      font-size: 16px;
+    }
+
+    .choice-card--first.is-selected {
+      border-color: transparent;
+      background: url("assets/svg/group-10.svg") center / 113px 123px no-repeat;
+    }
+
+    .choice-card--first.is-selected > * {
+      visibility: hidden;
+    }
+
+    .select-action {
+      position: absolute;
+      z-index: 4;
+      left: 29px;
+      top: 726px;
+      width: 318px;
+      height: 56px;
+      padding: 0;
+      cursor: pointer;
+      border: 0;
+      border-radius: 9px;
+      outline: none;
+      background: transparent;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .select-action:focus-visible {
+      outline: 3px solid #ffe102;
+      outline-offset: 3px;
+    }
+
+    .result-view {
+      position: absolute;
+      z-index: 10;
+      inset: 0;
+      display: none;
+      width: 375px;
+      height: 812px;
+      overflow: hidden;
+      background: #f5f5f7;
+    }
+
+    .result-view.is-visible { display: block; }
+
+    .result-view__image {
+      display: block;
+      width: 375px;
+      height: 812px;
+      object-fit: cover;
+      object-position: center top;
+    }
+
+    .result-view__back {
+      position: absolute;
+      top: 54px;
+      left: 8px;
+      width: 42px;
+      height: 42px;
+      cursor: pointer;
+      border: 0;
+      border-radius: 50%;
+      background: transparent;
+    }
+
+    .result-view__back:focus-visible {
+      outline: 3px solid #08090c;
+    }
+
+    .result-view__share {
+      position: absolute;
+      right: 18px;
+      bottom: 70px;
+      width: 218px;
+      height: 58px;
+      cursor: pointer;
+      border: 0;
+      border-radius: 28px;
+      background: transparent;
+    }
+
+    .result-view__share:focus-visible {
+      outline: 3px solid #08090c;
+      outline-offset: 3px;
+    }
+
+    .result-view__retry {
+      position: absolute;
+      left: 18px;
+      bottom: 70px;
+      width: 112px;
+      height: 58px;
+      cursor: pointer;
+      border: 0;
+      border-radius: 28px;
+      background: transparent;
+    }
+
+    .result-view__retry:focus-visible {
+      outline: 3px solid #ffe102;
+      outline-offset: 3px;
+    }
+
+    .share-view {
+      position: absolute;
+      z-index: 20;
+      inset: 0;
+      display: none;
+      width: 375px;
+      height: 812px;
+      overflow: hidden;
+      background: #fff;
+    }
+
+    .share-view.is-visible { display: block; }
+
+    .share-view__image {
+      display: block;
+      width: 375px;
+      height: 812px;
+      object-fit: cover;
+      object-position: center top;
+    }
+
+    .share-view__close {
+      position: absolute;
+      top: 548px;
+      left: 168px;
+      width: 42px;
+      height: 42px;
+      cursor: pointer;
+      border: 0;
+      border-radius: 50%;
+      background: transparent;
+    }
+
+    .share-view__close:focus-visible {
+      outline: 3px solid #fff;
+      outline-offset: 3px;
+    }
+
+    .reselect-view {
+      position: absolute;
+      z-index: 20;
+      inset: 0;
+      display: none;
+      width: 375px;
+      height: 812px;
+      overflow: hidden;
+      background: #f5f5f7;
+    }
+
+    .reselect-view.is-visible { display: block; }
+
+    .reselect-view__image {
+      display: block;
+      width: 375px;
+      height: 812px;
+      object-fit: cover;
+      object-position: center top;
+    }
+
+    .reselect-view__back {
+      position: absolute;
+      top: 54px;
+      left: 8px;
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      cursor: pointer;
+      border: 0;
+      border-radius: 50%;
+      background: transparent;
+    }
+
+    .reselect-view__back::before {
+      width: 15px;
+      height: 15px;
+      content: '';
+      border-bottom: 3px solid #08090c;
+      border-left: 3px solid #08090c;
+      transform: translateX(3px) rotate(45deg);
+    }
+
+    .reselect-view__back:focus-visible {
+      outline: 3px solid #08090c;
+    }
+
+    .reselect-view__action {
+      position: absolute;
+      z-index: 3;
+      left: 19px;
+      bottom: 65px;
+      width: 337px;
+      height: 57px;
+      cursor: pointer;
+      border: 0;
+      border-radius: 28px;
+      background: transparent;
+    }
+
+    .reselect-view__action:focus-visible {
+      outline: 3px solid #ffe102;
+      outline-offset: 3px;
+    }
+
+    @keyframes slide-left {
+      from { transform: translateX(0); }
+      to { transform: translateX(-375px); }
+    }
+
+    @keyframes slide-right {
+      from { transform: translateX(-375px); }
+      to { transform: translateX(0); }
+    }
+
+    @media (max-width: 374px) {
+      .frame-shell {
+        transform: scale(calc(100vw / 375));
+      }
+
+      body {
+        height: calc(812px * (100vw / 375));
+      }
+    }
+
+    @media (min-width: 376px) {
+      .frame-shell {
+        box-shadow: 0 12px 40px rgb(0 0 0 / 14%);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .marquee__track { animation-play-state: paused; }
+    }

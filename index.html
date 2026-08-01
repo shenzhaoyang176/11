@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Frame 14</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="frame-shell">
+    <img class="frame" src="assets/svg/frame-14.svg" width="375" height="812" alt="Frame 14 页面">
+    <section class="carousel-zone" aria-label="横向滚动卡片">
+      <div class="marquee marquee--top">
+        <div class="marquee__track">
+          <span class="marquee__strip"></span>
+          <span class="marquee__strip"></span>
+        </div>
+      </div>
+      <div class="marquee marquee--bottom">
+        <div class="marquee__track">
+          <span class="marquee__strip"></span>
+          <span class="marquee__strip"></span>
+        </div>
+      </div>
+    </section>
+    <section class="choice-zone" aria-label="心情选择">
+      <button class="choice-card choice-card--first" type="button" aria-label="随便吃点" aria-pressed="false">
+        <span class="choice-card__icon" aria-hidden="true"></span>
+        <span class="choice-card__label"><span>随便</span><span>吃点</span></span>
+      </button>
+      <button class="choice-card is-selected" type="button" aria-label="正在纠结" aria-pressed="true">
+        <span class="choice-card__icon" aria-hidden="true"></span>
+        <span class="choice-card__label"><span>正在</span><span>纠结</span></span>
+      </button>
+      <button class="choice-card" type="button" aria-label="整点好的" aria-pressed="false">
+        <span class="choice-card__icon" aria-hidden="true"></span>
+        <span class="choice-card__label"><span>整点</span><span>好的</span></span>
+      </button>
+    </section>
+    <button class="select-action" type="button" aria-label="帮我选"></button>
+    <section class="result-view" aria-label="随机选择结果" aria-hidden="true">
+      <img class="result-view__image" src="assets/images/random-food-result.jpg" width="375" height="812" alt="随机选择结果：米线">
+      <button class="result-view__back" type="button" aria-label="返回选择页面"></button>
+      <button class="result-view__retry" type="button" aria-label="重选"></button>
+      <button class="result-view__share" type="button" aria-label="分享结果"></button>
+      <section class="share-view" aria-label="分享面板" aria-hidden="true">
+        <img class="share-view__image" src="assets/images/share-panel.jpg" width="375" height="812" alt="分享好友或保存本地">
+        <button class="share-view__close" type="button" aria-label="关闭分享面板"></button>
+      </section>
+      <section class="reselect-view" aria-label="重新选择页面" aria-hidden="true">
+        <img class="reselect-view__image" src="assets/images/reselect-page.jpg" width="375" height="812" alt="再试试，还是换点别的">
+        <button class="reselect-view__back" type="button" aria-label="返回结果页"></button>
+        <button class="reselect-view__action" type="button" aria-label="重新选择并返回首页"></button>
+        <section class="choice-zone reselect-choice-zone" aria-label="重新选择心情">
+          <button class="choice-card choice-card--first" type="button" aria-label="随便吃点" aria-pressed="false">
+            <span class="choice-card__icon" aria-hidden="true"></span>
+            <span class="choice-card__label"><span>随便</span><span>吃点</span></span>
+          </button>
+          <button class="choice-card is-selected" type="button" aria-label="正在纠结" aria-pressed="true">
+            <span class="choice-card__icon" aria-hidden="true"></span>
+            <span class="choice-card__label"><span>正在</span><span>纠结</span></span>
+          </button>
+          <button class="choice-card" type="button" aria-label="整点好的" aria-pressed="false">
+            <span class="choice-card__icon" aria-hidden="true"></span>
+            <span class="choice-card__label"><span>整点</span><span>好的</span></span>
+          </button>
+        </section>
+      </section>
+    </section>
+  </main>
+  <script src="app.js" defer></script>
+</body>
+</html>
